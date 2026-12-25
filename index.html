@@ -174,13 +174,10 @@
   .santa-drop{position:relative}
   .santa-wrap.dance .santa-drop{animation:santaDrop 3.2s ease-in-out both}
   .santa-drop::before{content:"";position:absolute;left:15%;bottom:60%;width:4px;height:80vh;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#c9a24b 0 8px,#8a6a2a 8px 16px);border-radius:2px;opacity:0;z-index:2}
-  .santa-drop::after{content:"";position:absolute;left:15%;bottom:60%;width:14px;height:14px;transform:translate(-50%,50%);background:radial-gradient(circle at 35% 35%,#e8c97a,#8a6a2a);border-radius:50%;opacity:0;z-index:2}
-  .santa-wrap.dance .santa-drop::after{animation:ropeFade 3.2s ease-in-out both}
   .santa-wrap.dance .santa-drop::before{animation:ropeFade 3.2s ease-in-out both}
   @keyframes santaDrop{0%{transform:translateY(-78vh) rotate(-5deg)}55%{transform:translateY(-34vh) rotate(5deg)}82%{transform:translateY(0) rotate(-2deg)}92%{transform:translateY(-12px) rotate(1deg)}100%{transform:translateY(0) rotate(0)}}
   @keyframes ropeFade{0%,82%{opacity:1}100%{opacity:0}}
 
-  .climb-santa{position:fixed;left:0;top:0;width:110px;z-index:1;pointer-events:none;opacity:0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));will-change:transform}
 </style>
 </head>
 <body>
@@ -224,7 +221,7 @@
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<div class="santa-wrap" id="santaWrap" aria-hidden="true"><div class="santa-drop"><canvas id="santaCanvas" width="216" height="288"></canvas></div></div><canvas class="climb-santa" id="climbSanta" width="216" height="288" aria-hidden="true"></canvas><video id="climbVideo" src="/deon-santa-climb.mp4" loop muted playsinline preload="auto" style="display:none"></video>
+<div class="santa-wrap" id="santaWrap" aria-hidden="true"><div class="santa-drop"><canvas id="santaCanvas" width="216" height="288"></canvas></div></div>
 <video id="santaVideo" src="/deon-santa-dance.mp4" loop muted playsinline preload="auto" style="display:none"></video>
 <button class="music-btn" id="musicBtn" type="button" aria-label="Turn Christmas music on" aria-pressed="false">
   <span class="note" aria-hidden="true">♪</span>
@@ -516,7 +513,6 @@
       greeting.classList.remove("hidden");
       $("santaWrap").classList.add("dance");
       startSantaDance();
-      setTimeout(startClimb, reduced ? 500 : 9500);
       requestAnimationFrame(function(){
         requestAnimationFrame(function(){ greeting.classList.add("show"); });
       });
@@ -529,58 +525,6 @@
   });
 
 
-  function startClimb(){
-    var el = $("climbSanta"), card = $("greetCard");
-    if(!el || !card) return;
-    $("santaWrap").style.transition = "opacity .4s";
-    $("santaWrap").style.opacity = "0";
-    el.style.opacity = "1";
-    var cv = $("climbVideo"), cctx = el.getContext("2d", {willReadFrequently:true});
-    cv.play();
-    (function drawClimb(){
-      requestAnimationFrame(drawClimb);
-      if(cv.readyState < 2) return;
-      cctx.drawImage(cv, 0, 0, el.width, el.height);
-      var fr = cctx.getImageData(0, 0, el.width, el.height), d = fr.data;
-      for(var i = 0; i < d.length; i += 4){
-        var r = d[i], g = d[i+1], b = d[i+2];
-        var excess = g - Math.max(r, b);
-        if(excess > 40) d[i+3] = Math.max(0, 255 - (excess - 40) * 5);
-        if(g > Math.max(r, b) + 15) d[i+1] = Math.max(r, b) + 15;
-      }
-      cctx.putImageData(fr, 0, 0);
-    })();
-    var jumpStart = null, climbStart = null;
-    function frame(ts){
-      requestAnimationFrame(frame);
-      var r = card.getBoundingClientRect();
-      var W = 110, H = 147;
-      if(!jumpStart) jumpStart = ts;
-      var jt = (ts - jumpStart) / 900;
-      var sx = 20, sy = window.innerHeight - H - 6;
-      var tx = r.left - W * .35, ty = r.bottom - H * .75;
-      if(jt < 1){
-        var e = jt;
-        var x = sx + (tx - sx) * e;
-        var y = sy + (ty - sy) * e - Math.sin(e * Math.PI) * 150;
-        el.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (-18 * Math.sin(e * Math.PI)) + "deg)";
-        return;
-      }
-      if(!climbStart) climbStart = ts;
-      var ix = 46, iy = 60;
-      var pw = Math.max(60, r.width - ix * 2), ph = Math.max(60, r.height - iy * 2);
-      var per = 2 * (pw + ph);
-      var dist = ((ts - climbStart) / 1000 * 80) % per;
-      var x, y, rot;
-      if(dist < pw){ x = r.left + ix + dist; y = r.bottom - iy; rot = 90; }
-      else if(dist < pw + ph){ x = r.right - ix; y = r.bottom - iy - (dist - pw); rot = 0; }
-      else if(dist < 2 * pw + ph){ x = r.right - ix - (dist - pw - ph); y = r.top + iy; rot = -90; }
-      else { x = r.left + ix; y = r.top + iy + (dist - 2 * pw - ph); rot = 180; }
-      var wig = Math.sin(ts / 130) * 4;
-      el.style.transform = "translate(" + (x - W/2) + "px," + (y - H/2) + "px) rotate(" + (rot + wig) + "deg)";
-    }
-    requestAnimationFrame(frame);
-  }
 
   var santaStarted = false;
   function startSantaDance(){
