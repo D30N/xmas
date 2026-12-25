@@ -214,7 +214,7 @@
 <main>
   <section class="screen" id="opening">
     <p class="eyebrow">✦ &nbsp;Merry Christmas&nbsp; ✦</p>
-    <h1 class="open-title">A Little Christmas <em>Surprise</em> For You ❤️</h1>
+    <h1 class="open-title" id="openTitle">A Little Christmas <em>Surprise</em> For You ❤️</h1>
     <div class="gift-stage" aria-hidden="true">
       <div class="gift" id="gift">
         <div class="halo"></div>
@@ -232,13 +232,15 @@
   <section class="screen hidden" id="greeting" aria-live="polite">
     <div class="card">
       <h2 class="greet-title">
-        <span class="reveal-line" style="--i:0">Merry Christmas, My Dear Friends! ❤️</span>
+        <span class="reveal-line" style="--i:0" id="greetTitle">Merry Christmas, My Dear Friends! ❤️</span>
       </h2>
       <div class="divider reveal-line" style="--i:2"><span>✦</span></div>
       <p class="greet-msg">
-        <span class="reveal-line" style="--i:3">Life becomes a little more beautiful with people like you around.</span>
-        <span class="reveal-line" style="--i:4">Here's a little Christmas surprise to remind you how special you are.</span>
-        <span class="reveal-line" style="--i:5">Wishing you happiness, laughter and countless beautiful moments. ❤️</span>
+        <span class="reveal-line" style="--i:3">ഏത് ധൂസര സങ്കൽപ്പത്തിൽ വളർന്നാലും</span>
+        <span class="reveal-line" style="--i:4">ഏത് യന്ത്രവൽകൃത ലോകത്തിൽ പുലർന്നാലും</span>
+        <span class="reveal-line" style="--i:5">മനസ്സിലുണ്ടാവട്ടെ ക്രിസ്തുമസ്സിൻ വിശുദ്ധിയും</span>
+        <span class="reveal-line" style="--i:6">മണവും മമതയും ഇത്തിരി പ്ലം കേക്കും!</span>
+        <span class="reveal-line" style="--i:7">ഹാപ്പി കിർമസ് 😘❤️</span>
       </p>
     </div>
     <div class="star-zone">
@@ -422,7 +424,7 @@
     });
   }
 
-  var SONGS = ["kannum-kannum.mp3", "pallimedayil.mp3"];
+  var SONGS = ["/kannum-kannum.mp3", "/pallimedayil.mp3"];
   var songIdx = 0, musicOn = false;
   var song = new Audio();
   song.preload = "none";
@@ -432,14 +434,18 @@
     if(musicOn) song.play();
   });
   var musicBtn = $("musicBtn");
+  function startSong(){
+    if(musicOn) return;
+    musicOn = true;
+    if(!song.src) song.src = SONGS[songIdx];
+    song.play();
+    musicBtn.classList.add("playing");
+    musicBtn.setAttribute("aria-pressed", "true");
+    musicBtn.setAttribute("aria-label", "Turn Christmas music off");
+  }
   musicBtn.addEventListener("click", function(){
     if(!musicOn){
-      musicOn = true;
-      if(!song.src) song.src = SONGS[songIdx];
-      song.play();
-      musicBtn.classList.add("playing");
-      musicBtn.setAttribute("aria-pressed", "true");
-      musicBtn.setAttribute("aria-label", "Turn Christmas music off");
+      startSong();
     } else {
       musicOn = false;
       song.pause();
@@ -449,11 +455,25 @@
     }
   });
 
+  (function(){
+    var seg = decodeURIComponent(location.pathname.split("/").filter(Boolean)[0] || "");
+    if(seg && seg !== "index.html" && seg !== "404.html"){
+      var name = seg.replace(/[-_]+/g, " ").replace(/[^\p{L}\p{M} .']/gu, "").trim().slice(0, 30);
+      if(name){
+        name = name.charAt(0).toUpperCase() + name.slice(1);
+        $("openTitle").textContent = "A Little Christmas Surprise For You, " + name + " ❤️";
+        $("greetTitle").textContent = "Merry Christmas, " + name + "! ❤️";
+        document.title = "Merry Christmas, " + name + "! 🎄";
+      }
+    }
+  })();
+
   var gift = $("gift"), openBtn = $("openBtn"), opening = $("opening"), greeting = $("greeting");
   var openingDone = false;
   openBtn.addEventListener("click", function(){
     if(openingDone) return; openingDone = true;
     openBtn.disabled = true;
+    startSong();
     gift.classList.add("shaking");
     if(ensureAudio()){
       var t0 = audio.ctx.currentTime;
@@ -482,6 +502,9 @@
     }, reduced ? 800 : 2350);
   });
 
+  var voice = new Audio("/happy-kirmas.mp3");
+  voice.preload = "auto";
+  voice.addEventListener("ended", function(){ song.volume = 1; });
   var starBtn = $("starBtn"), secret = $("secret"), secretOpen = false;
   starBtn.addEventListener("click", function(){
     secretOpen = !secretOpen;
@@ -490,7 +513,9 @@
     if(secretOpen){
       var r = starBtn.getBoundingClientRect();
       burst(r.left + r.width / 2, r.top + 44, small ? 55 : 85, 230);
-      chime(880);
+      song.volume = 0.12;
+      voice.currentTime = 0;
+      voice.play();
     }
   });
 })();
