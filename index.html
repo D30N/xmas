@@ -124,10 +124,12 @@
   h2.greet-title{font-family:var(--serif);font-weight:600;line-height:1.22;font-size:clamp(30px,8.6vw,50px);
     text-shadow:0 2px 26px rgba(0,0,0,.5),0 0 40px rgba(245,200,107,.2)}
   h2.greet-title em{font-style:italic;color:var(--gold-bright)}
+  .heart{font-size:.58em;vertical-align:.18em}
+  .q{color:var(--gold);font-family:var(--serif);font-size:1.25em;line-height:0}
   .divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:24px auto 4px;width:min(260px,70%)}
   .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(245,200,107,.75),transparent)}
   .divider span{color:var(--gold);font-size:14px}
-  .greet-msg{margin-top:18px;font-size:clamp(16px,4.4vw,19px);line-height:1.75;color:rgba(253,246,227,.94)}
+  .greet-msg{margin-top:22px;font-size:clamp(16px,4.4vw,19px);line-height:1.75;color:rgba(253,246,227,.94)}
   .star-zone{margin-top:34px;display:flex;flex-direction:column;align-items:center}
   .star-btn{position:relative;border:0;background:none;cursor:pointer;padding:6px 18px 14px;min-width:96px;min-height:104px;
     touch-action:manipulation;transform-origin:50% -34px;animation:swing 4.4s ease-in-out infinite}
@@ -251,14 +253,14 @@
   <section class="screen hidden" id="greeting" aria-live="polite">
     <div class="card" id="greetCard">
       <h2 class="greet-title">
-        <span class="reveal-line" style="--i:0" id="greetTitle">Merry Christmas, My Dear Friends! ❤️</span>
+        <span class="reveal-line" style="--i:0" id="greetTitle">Merry Christmas, <em>My Dear Friends!</em> <span class="heart">❤️</span></span>
       </h2>
       <div class="divider reveal-line" style="--i:2"><span>✦</span></div>
       <p class="greet-msg">
-        <span class="reveal-line" style="--i:3">ഏത് ധൂസര സങ്കൽപ്പത്തിൽ വളർന്നാലും</span>
+        <span class="reveal-line" style="--i:3"><span class="q">“</span> ഏത് ധൂസര സങ്കൽപ്പത്തിൽ വളർന്നാലും</span>
         <span class="reveal-line" style="--i:4">ഏത് യന്ത്രവൽകൃത ലോകത്തിൽ പുലർന്നാലും</span>
         <span class="reveal-line" style="--i:5">മനസ്സിലുണ്ടാവട്ടെ ക്രിസ്തുമസ്സിൻ വിശുദ്ധിയും</span>
-        <span class="reveal-line" style="--i:6">മണവും മമതയും ഇത്തിരി പ്ലം കേക്കും!</span>
+        <span class="reveal-line" style="--i:6">മണവും മമതയും ഇത്തിരി പ്ലം കേക്കും! <span class="q">”</span></span>
         <span class="reveal-line" style="--i:7;color:#f5c86b;font-style:italic">With love, Deon ❤️</span>
       </p>
     </div>
@@ -485,7 +487,7 @@
       if(name){
         name = name.charAt(0).toUpperCase() + name.slice(1);
         $("openTitle").textContent = "A Little Christmas Surprise For You, " + name + " ❤️";
-        $("greetTitle").textContent = "Merry Christmas, " + name + "! ❤️";
+        $("greetTitle").innerHTML = "Merry Christmas, <em>" + name + "!</em> <span class=\"heart\">❤️</span>";
         document.title = "Merry Christmas, " + name + "! 🎄";
       }
     }
