@@ -165,7 +165,7 @@
   }
 
   .santa-wrap{position:fixed;left:0;bottom:6px;z-index:7;width:130px;pointer-events:none;opacity:0;transform:translateX(10px)}
-  .santa-wrap.dance{opacity:1;animation:santaCross 8s ease-in-out 3.4s infinite alternate}
+  .santa-wrap.dance{opacity:1;animation:santaCross 6s ease-in-out 3.4s infinite alternate}
   .santa-wrap canvas{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
   @keyframes santaCross{0%{transform:translateX(10px) scaleX(1)}48%{transform:translateX(calc(100vw - 110px)) scaleX(1)}52%{transform:translateX(calc(100vw - 110px)) scaleX(-1)}100%{transform:translateX(10px) scaleX(-1)}}
   @keyframes santaBob{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-16px) rotate(5deg)}}
@@ -530,12 +530,18 @@
   function startSantaDance(){
     if(santaStarted) return; santaStarted = true;
     var v1 = $("santaVideo"), v2 = $("santaVideo2"), c = $("santaCanvas"), ctx = c.getContext("2d", {willReadFrequently:true});
-    var danceT0 = performance.now();
+    var danceT0 = performance.now(), lastPhase = 0;
     v1.play(); v2.play();
     (function draw(){
       requestAnimationFrame(draw);
       var elapsed = performance.now() - danceT0 - 3400;
-      var v = (elapsed > 0 && Math.floor(elapsed / 8000) % 2 === 1) ? v2 : v1;
+      var phase = elapsed > 0 ? Math.floor(elapsed / 6000) : 0;
+      if(phase !== lastPhase){
+        lastPhase = phase;
+        var nv = phase % 2 === 1 ? v2 : v1;
+        nv.currentTime = 0; nv.play();
+      }
+      var v = phase % 2 === 1 ? v2 : v1;
       if(v.readyState < 2) return;
       ctx.drawImage(v, 0, 0, c.width, c.height);
       var frame = ctx.getImageData(0, 0, c.width, c.height), d = frame.data;
