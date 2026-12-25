@@ -215,7 +215,7 @@
   <section class="screen" id="opening">
     <p class="eyebrow">✦ &nbsp;Merry Christmas&nbsp; ✦</p>
     <h1 class="open-title" id="openTitle">A Little Christmas <em>Surprise</em> For You ❤️</h1>
-    <div class="gift-stage" aria-hidden="true">
+    <div class="gift-stage" id="giftStage" role="button" tabindex="0" aria-label="Tap your gift to open" style="cursor:pointer">
       <div class="gift" id="gift">
         <div class="halo"></div>
         <div class="inner-glow"></div>
@@ -225,8 +225,7 @@
         <div class="shadow"></div>
       </div>
     </div>
-    <button class="open-btn" id="openBtn" type="button">Open Your Gift 🎁</button>
-    <p class="hint">Tap the button — something magical is inside ✨</p>
+    <p class="hint" style="font-size:18px;font-weight:700;color:#f5c86b">Tap your gift to open 🎁</p>
   </section>
 
   <section class="screen hidden" id="greeting" aria-live="polite">
@@ -468,11 +467,11 @@
     }
   })();
 
-  var gift = $("gift"), openBtn = $("openBtn"), opening = $("opening"), greeting = $("greeting");
+  var gift = $("gift"), giftStage = $("giftStage"), opening = $("opening"), greeting = $("greeting");
   var openingDone = false;
-  openBtn.addEventListener("click", function(){
+  function openGift(){
     if(openingDone) return; openingDone = true;
-    openBtn.disabled = true;
+    if(navigator.vibrate) navigator.vibrate([60,40,60,40,120]);
     startSong();
     gift.classList.add("shaking");
     if(ensureAudio()){
@@ -500,6 +499,10 @@
       });
       window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
     }, reduced ? 800 : 2350);
+  }
+  giftStage.addEventListener("click", openGift);
+  giftStage.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openGift(); }
   });
 
   var voice = new Audio("/happy-kirmas.mp3");
