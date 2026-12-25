@@ -173,7 +173,7 @@
 
   .santa-drop{position:relative}
   .santa-wrap.dance .santa-drop{animation:santaDrop 3.2s ease-in-out both}
-  .santa-drop::before{content:"";position:absolute;left:15%;bottom:60%;width:4px;height:80vh;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#c9a24b 0 8px,#8a6a2a 8px 16px);border-radius:2px;opacity:0;z-index:2}
+  .santa-drop::before{content:"";position:absolute;left:15%;bottom:60%;width:9px;height:80vh;transform:translateX(-50%);background:repeating-linear-gradient(135deg,#d9b06a 0 5px,#a67c3d 5px 9px,#7d5a28 9px 12px);border-radius:5px;box-shadow:inset -2px 0 3px rgba(0,0,0,.45),inset 2px 0 3px rgba(255,240,200,.5),2px 0 6px rgba(0,0,0,.35);opacity:0;z-index:2}
   .santa-wrap.dance .santa-drop::before{animation:ropeFade 3.2s ease-in-out both}
   @keyframes santaDrop{0%{transform:translateY(-78vh) rotate(-5deg)}55%{transform:translateY(-34vh) rotate(5deg)}82%{transform:translateY(0) rotate(-2deg)}92%{transform:translateY(-12px) rotate(1deg)}100%{transform:translateY(0) rotate(0)}}
   @keyframes ropeFade{0%,82%{opacity:1}100%{opacity:0}}
