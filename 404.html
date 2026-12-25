@@ -546,6 +546,7 @@
     if(secretOpen){
       var r = starBtn.getBoundingClientRect();
       burst(r.left + r.width / 2, r.top + 44, small ? 55 : 85, 230);
+      setTimeout(function(){ secret.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"}); }, 350);
       song.volume = 0.12;
       voice.currentTime = 0;
       voice.play();
