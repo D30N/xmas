@@ -173,11 +173,12 @@
 
   .santa-drop{position:relative}
   .santa-wrap.dance .santa-drop{animation:santaDrop 3.2s ease-in-out both}
-  .santa-drop::before{content:"";position:absolute;left:15%;bottom:60%;width:9px;height:80vh;transform:translateX(-50%);background:repeating-linear-gradient(135deg,#d9b06a 0 5px,#a67c3d 5px 9px,#7d5a28 9px 12px);border-radius:5px;box-shadow:inset -2px 0 3px rgba(0,0,0,.45),inset 2px 0 3px rgba(255,240,200,.5),2px 0 6px rgba(0,0,0,.35);opacity:0;z-index:2}
-  .santa-wrap.dance .santa-drop::before{animation:ropeFade 3.2s ease-in-out both}
   @keyframes santaDrop{0%{transform:translateY(-78vh) rotate(-5deg)}55%{transform:translateY(-34vh) rotate(5deg)}82%{transform:translateY(0) rotate(-2deg)}92%{transform:translateY(-12px) rotate(1deg)}100%{transform:translateY(0) rotate(0)}}
   @keyframes ropeFade{0%,82%{opacity:1}100%{opacity:0}}
 
+
+  .rope-svg{position:absolute;left:15%;bottom:58%;width:60px;height:80vh;transform:translateX(-50%);opacity:0;z-index:2;overflow:visible}
+  .santa-wrap.dance .rope-svg{animation:ropeFade 3.2s ease-in-out both}
 </style>
 </head>
 <body>
@@ -221,7 +222,7 @@
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<div class="santa-wrap" id="santaWrap" aria-hidden="true"><div class="santa-drop"><canvas id="santaCanvas" width="216" height="288"></canvas></div></div>
+<div class="santa-wrap" id="santaWrap" aria-hidden="true"><div class="santa-drop"><svg class="rope-svg" viewBox="0 0 60 800" preserveAspectRatio="none" aria-hidden="true"><path d="M30 800 Q30 400 30 0" fill="none" stroke="#8a6a2a" stroke-width="5" stroke-linecap="round"/><path d="M30 800 Q30 400 30 0" fill="none" stroke="#d9b06a" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 9"><animate attributeName="d" dur="1.6s" repeatCount="indefinite" values="M30 800 Q14 560 34 300 Q44 140 30 0;M30 800 Q48 560 26 300 Q16 140 30 0;M30 800 Q14 560 34 300 Q44 140 30 0"/></path><path d="M30 800 Q30 400 30 0" fill="none" stroke="#8a6a2a" stroke-width="5" stroke-linecap="round" opacity=".55"><animate attributeName="d" dur="1.6s" repeatCount="indefinite" values="M30 800 Q14 560 34 300 Q44 140 30 0;M30 800 Q48 560 26 300 Q16 140 30 0;M30 800 Q14 560 34 300 Q44 140 30 0"/></path></svg><canvas id="santaCanvas" width="216" height="288"></canvas></div></div>
 <video id="santaVideo" src="/deon-santa-dance-v3.mp4" loop muted playsinline preload="auto" style="display:none"></video><video id="santaVideo2" src="/deon-santa-dance2-v3.mp4" loop muted playsinline preload="auto" style="display:none"></video>
 <button class="music-btn" id="musicBtn" type="button" aria-label="Turn Christmas music on" aria-pressed="false">
   <span class="note" aria-hidden="true">♪</span>
