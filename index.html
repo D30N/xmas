@@ -422,40 +422,27 @@
     });
   }
 
-  var NOTE = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25};
-  var MELODY = [
-    ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
-    ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
-    ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
-    ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]
-  ];
-  var BEAT = .42, musicOn = false, musicTimer = null, nextNoteTime = 0, noteIdx = 0;
-  function scheduleMusic(){
-    while(nextNoteTime < audio.ctx.currentTime + .6){
-      var n = MELODY[noteIdx], f = NOTE[n[0]];
-      tone(f, nextNoteTime, 1.6, .085, "sine");
-      tone(f * 2, nextNoteTime, .8, .02, "sine");
-      if(noteIdx % 4 === 0) tone(f / 2, nextNoteTime, 2.2, .035, "triangle");
-      nextNoteTime += n[1] * BEAT;
-      noteIdx = (noteIdx + 1) % MELODY.length;
-      if(noteIdx === 0) nextNoteTime += BEAT * 2;
-    }
-  }
+  var SONGS = ["kannum-kannum.mp3", "pallimedayil.mp3"];
+  var songIdx = 0, musicOn = false;
+  var song = new Audio();
+  song.preload = "none";
+  song.addEventListener("ended", function(){
+    songIdx = (songIdx + 1) % SONGS.length;
+    song.src = SONGS[songIdx];
+    if(musicOn) song.play();
+  });
   var musicBtn = $("musicBtn");
   musicBtn.addEventListener("click", function(){
     if(!musicOn){
-      if(!ensureAudio()) return;
-      musicOn = true; noteIdx = 0;
-      nextNoteTime = audio.ctx.currentTime + .08;
-      scheduleMusic();
-      musicTimer = setInterval(scheduleMusic, 240);
+      musicOn = true;
+      if(!song.src) song.src = SONGS[songIdx];
+      song.play();
       musicBtn.classList.add("playing");
       musicBtn.setAttribute("aria-pressed", "true");
       musicBtn.setAttribute("aria-label", "Turn Christmas music off");
     } else {
       musicOn = false;
-      clearInterval(musicTimer); musicTimer = null;
-      if(audio.ctx) audio.ctx.suspend();
+      song.pause();
       musicBtn.classList.remove("playing");
       musicBtn.setAttribute("aria-pressed", "false");
       musicBtn.setAttribute("aria-label", "Turn Christmas music on");
