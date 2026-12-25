@@ -443,6 +443,10 @@
 
   var SONGS = ["/kannum-kannum.mp3", "/pallimedayil.mp3"];
   var songIdx = 0, musicOn = false;
+  try{
+    songIdx = parseInt(localStorage.getItem("xmasSong") || "0", 10) % SONGS.length;
+    localStorage.setItem("xmasSong", String((songIdx + 1) % SONGS.length));
+  }catch(e){}
   var song = new Audio();
   song.preload = "none";
   song.addEventListener("ended", function(){
